@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>近 10 天 X 上口碑较好的独立开发软件</title>
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --paper: #fffdf8;
+      --ink: #1c1915;
+      --muted: #5e584e;
+      --line: #e2d8c8;
+      --accent: #b8431f;
+      --accent-soft: #f6e4da;
+      --free: #1f6b4a;
+      --free-bg: #e5f3eb;
+      --paid: #8a4b12;
+      --paid-bg: #f8ead7;
+      --mix: #1d4f78;
+      --mix-bg: #e4eef6;
+      --shadow: 0 10px 30px rgba(60, 42, 22, 0.06);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 500px at 10% -10%, #fbe7d2 0%, transparent 55%),
+        var(--bg);
+      font-family: "Iowan Old Style", "Songti SC", "Source Han Serif SC", "Noto Serif SC", Georgia, serif;
+      line-height: 1.65;
+    }
+    a { color: var(--accent); }
+    .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+    header.hero { padding: 48px 0 20px; }
+    .kicker {
+      font-family: "Avenir Next", "PingFang SC", "Noto Sans SC", sans-serif;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 12px;
+      color: var(--accent);
+      margin: 0 0 10px;
+    }
+    h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.15; margin: 0 0 14px; font-weight: 650; }
+    .lead { font-size: 18px; max-width: 760px; margin: 0; color: #3b342c; }
+    .meta {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px;
+      font-family: "Avenir Next", "PingFang SC", sans-serif; font-size: 13px;
+    }
+    .pill {
+      border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 4px 10px;
+    }
+    .note {
+      margin: 22px 0 0; padding: 14px 16px; background: #fff8ef; border: 1px solid #eddcc4;
+      border-radius: 14px; color: #4d453c; font-size: 14px;
+    }
+    .stats {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 28px 0 8px;
+    }
+    .stat {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .stat b { display: block; font-size: 26px; line-height: 1.1; }
+    .stat span { color: var(--muted); font-size: 13px; font-family: "Avenir Next", "PingFang SC", sans-serif; }
+    .toolbar {
+      position: sticky; top: 0; z-index: 5; backdrop-filter: blur(10px);
+      background: rgba(244, 239, 230, 0.92); border-bottom: 1px solid var(--line);
+      margin-top: 18px;
+    }
+    .toolbar .wrap { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 0; align-items: center; }
+    button.filter {
+      font-family: "Avenir Next", "PingFang SC", sans-serif;
+      border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+      border-radius: 999px; padding: 7px 12px; cursor: pointer; font-size: 13px;
+    }
+    button.filter[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .count { margin-left: auto; color: var(--muted); font-size: 13px; font-family: "Avenir Next", "PingFang SC", sans-serif; }
+    main { padding: 22px 0 40px; }
+    .grid { display: grid; gap: 16px; }
+    article.card {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 20px;
+      padding: 22px; box-shadow: var(--shadow);
+    }
+    .card-top { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+    .card h2 { margin: 0; font-size: 28px; line-height: 1.2; }
+    .who { margin: 4px 0 0; color: var(--muted); font-family: "Avenir Next", "PingFang SC", sans-serif; font-size: 14px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .tag {
+      font-family: "Avenir Next", "PingFang SC", sans-serif; font-size: 12px;
+      border-radius: 999px; padding: 3px 8px; background: #f3eee6; color: #4a433b;
+    }
+    .price {
+      min-width: 168px; text-align: right; font-family: "Avenir Next", "PingFang SC", sans-serif;
+    }
+    .price strong { display: block; font-size: 18px; }
+    .price span { color: var(--muted); font-size: 12px; }
+    .badge { display: inline-block; border-radius: 999px; padding: 3px 8px; font-size: 12px; margin-bottom: 6px; white-space: nowrap; }
+    .badge.free { background: var(--free-bg); color: var(--free); }
+    .badge.paid { background: var(--paid-bg); color: var(--paid); }
+    .badge.mix { background: var(--mix-bg); color: var(--mix); }
+    .cols { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 18px; margin-top: 16px; }
+    h3 { margin: 0 0 6px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-family: "Avenir Next", "PingFang SC", sans-serif; }
+    p { margin: 0 0 10px; }
+    ul { margin: 0; padding-left: 18px; }
+    li { margin: 0 0 4px; }
+    .evidence {
+      margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line);
+      font-family: "Avenir Next", "PingFang SC", sans-serif; font-size: 13px; color: #3f3932;
+    }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .links a { font-size: 13px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
+    table {
+      width: 100%; min-width: 640px; border-collapse: collapse; background: var(--paper);
+      font-family: "Avenir Next", "PingFang SC", sans-serif; font-size: 14px;
+    }
+    th, td { word-break: keep-all; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: #f7f1e7; font-weight: 600; }
+    tr:last-child td { border-bottom: 0; }
+    section.block { margin-top: 36px; }
+    section.block h2 { font-size: 26px; margin: 0 0 12px; }
+    .small { color: var(--muted); font-size: 14px; }
+    footer { padding: 10px 0 48px; color: var(--muted); font-size: 13px; font-family: "Avenir Next", "PingFang SC", sans-serif; }
+    .hidden { display: none; }
+    @media (max-width: 820px) {
+      .stats, .cols { grid-template-columns: 1fr; }
+      .card-top { flex-direction: column; }
+      .card-top, .price { text-align: left; }
+      .price { min-width: 0; width: 100%; }
+      .badge { white-space: normal; }
+      .count { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="kicker">X 独立软件观察 · 2026-12-09 至 12-19（北京时间）</p>
+      <h1>这 10 天，独立开发者真正被夸过的软件</h1>
+      <p class="lead">下面 10 个产品，是这段时间在 X 上被开发者、用户或社区新闻点名，并且能核对到公开讨论的独立或小团队软件。每条都写清它是什么、干什么、谁在做、怎么收费。</p>
+      <div class="meta">
+        <span class="pill">观察窗口：12 月 9 日 08:00 至 12 月 19 日下午</span>
+        <span class="pill">标准：小团队 / 一人产品，且讨论偏正面或销量验证</span>
+        <span class="pill">价格核对日：12 月 19 日</span>
+      </div>
+      <p class="note">X 的全库帖子搜索被当前账号的账单权限拦住了，所以这不是“全站点赞排行”。证据来自三处：X 新闻聚合里被反复引用的帖子、独立开发者账号近 10 天的公开帖，以及产品官网或商店页。点赞数是抽样时看到的数字，之后还会变。</p>
+      <div class="stats">
+        <div class="stat"><b>10</b><span>入选产品</span></div>
+        <div class="stat"><b>5</b><span>软件本身免费或开源</span></div>
+        <div class="stat"><b>5</b><span>买断、订阅，或免费加进阶付费</span></div>
+        <div class="stat"><b>2</b><span>中文独立开发者作品</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="wrap">
+      <button class="filter" data-filter="all" aria-pressed="true">全部</button>
+      <button class="filter" data-filter="free" aria-pressed="false">免费 / 开源</button>
+      <button class="filter" data-filter="once" aria-pressed="false">买断</button>
+      <button class="filter" data-filter="sub" aria-pressed="false">订阅或按量</button>
+      <button class="filter" data-filter="cn" aria-pressed="false">中文开发者</button>
+      <button class="filter" data-filter="solo" aria-pressed="false">一人或两人</button>
+      <span class="count" id="count">显示 10 / 10</span>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div class="grid" id="cards">
+
+      <article class="card" data-pay="mix" data-cn="0" data-solo="0" data-once="0" data-sub="1">
+        <div class="card-top">
+          <div>
+            <h2>Elyx</h2>
+            <p class="who">Pieter Omvlee、Emanuel Sá · Sketch 联创的新产品 · 12 月 17 日走出测试</p>
+            <div class="tags"><span class="tag">设计工具</span><span class="tag">Mac / Windows / Linux</span><span class="tag">给 AI Agent 用</span></div>
+          </div>
+          <div class="price">
+            <span class="badge mix">免费核心 + Pro</span>
+            <strong>编辑器免费</strong>
+            <span>Pro €20 / 席位 / 月</span>
+          </div>
+        </div>
+        <div class="cols">
+          <div>
+            <h3>它是什么，在做什么</h3>
+            <p>一块给人和 AI 一起改界面的设计画板。设计稿存成纯文本 <code>.elyx</code> 文件，可以和代码放进同一个 Git 仓库。你在画板上改，Claude Code、Codex 这类工具也能直接读和改这份文件，不用把截图传来传去。</p>
+            <p>免费版就能用编辑器、命令行和插件，一次跑一个 Agent，不用注册 Elyx 账号。模型费用仍按你自己的 ChatGPT 或 Claude 订阅算。Mac 版要求 Apple 芯片，以及较新的 macOS。</p>
+          </div>
+          <div>
+            <h3>付费模式</h3>
+            <ul>
+              <li>免费：编辑器、格式、CLI、插件</li>
+              <li>Pro：€20 / 人 / 月</li>
+              <li>Pro 多出来的是同文件多 Agent、评论、Git worktree</li>
+              <li>12 月 18 日官方说分享链接也改成免费</li>
+              <li>AI 调用不包含在 Elyx 价格里</li>
+            </ul>
+          </div>
+        </div>
+        <div class="evidence">
+          X 上最硬的一条：官方出测试帖约 1,956 赞、28.4 万浏览、3,012 收藏。歸藏 12 月 18 日专门写了它，约 179 赞。X 新闻也把它收成设计圈话题，同时记下有人仍偏好单一画布，而不是文件式工作流。
+          <div class="links">
+            <a href="https://elyx.design/">官网</a>
+            <a href="https://x.com/elyxdesign/status/2133601987933405293">出测试帖</a>
+            <a href="https://x.com/i/trending/2133801113866354997">X 新闻</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-pay="free" data-cn="1" data-solo="1" data-once="0" data-sub="0">
+        <div class="card-top">
+          <div>
+            <h2>Sip 细品</h2>
+            <p class="who">向阳乔木 @vista8 · 一人开源 · 12 月 16 日公测</p>
+            <div class="tags"><span class="tag">阅读器</span><span class="tag">Mac / Windows / Linux 预览</span><span class="tag">开源</span></div>
+          </div>
+          <div class="price">
+            <span class="badge free">客户端免费</span>
+            <strong>¥0</strong>
+            <span>AI 费用另算</span>
+          </div>
+        </div>
+        <div class="cols">
+          <div>
+            <h3>它是什么，在做什么</h3>
+            <p>把 RSS、X、B 站、YouTube、知乎、即刻、电子书和微信读书划线收进一个桌面阅读器。能听播客字幕、记生词、做知识卡片。不配 AI 也能读书和订阅；配了之后，可以复用本机已经登录的 Claude Code、Codex 等命令行，或填自己的 API Key。</p>
+            <p>公测后几天还在加：Reddit / TED 订阅、本地音视频转写、Chrome 剪藏、X 书签同步。GitHub 仓库 <code>joeseesun/sip</code> 抽样时约 203 星，自有代码 AGPL-3.0。</p>
+          </div>
+          <div>
+            <h3>付费模式</h3>
+            <ul>
+              <li>软件本身免费，不绑订阅</li>
+              <li>源码公开</li>
+              <li>AI 伴读按你选的模型服务商计费</li>
+              <li>不配 AI 时，阅读和书架仍能用</li>
+            </ul>
+          </div>
+        </div>
+        <div class="evidence">
+          作者公测帖约 369 赞、3.8 万浏览。评论里有人说等开源等了两天，把 X 和微信读书放到一处很省事。卡比卡比也回过一句：Sip 用起来确实不错。
+          <div class="links">
+            <a href="https://sip.qiaomu.ai/">官网</a>
+            <a href="https://github.com/joeseesun/sip">GitHub</a>
+            <a href="https://x.com/vista8/status/2133170450800972201">公测帖</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-pay="paid" data-cn="0" data-solo="1" data-once="1" data-sub="0">
+        <div class="card-top">
+          <div>
+            <h2>Defilade</h2>
+            <p class="who">RBGames · 一人开发并自行发行 · 12 月 15 日 Steam 抢先体验</p>
+            <div class="tags"><span class="tag">即时战略游戏</span><span class="tag">Windows / macOS</span><span class="tag">抢先体验</span></div>
+          </div>
+          <div class="price">
+            <span class="badge paid">买断</span>
+            <strong>$19</strong>
+            <span>作者说之后会涨价</span>
+          </div>
+        </div>
+        <div class="cols">
+          <div>
+            <h3>它是什么，在做什么</h3>
+            <p>现代战争即时战略。西方、东方、叛军三方，在战壕、城市和沙漠里打。卖点是士兵会找掩体、救人、用担架，前线模式里战线会实时移动。有免费 Demo。战役、地图编辑器和更多模式还没做完，作者估计抢先体验大约 8 个月。</p>
+            <p>商店页写明部分文本、建筑、特效和动画借助了 AI；士兵模型、载具、音效、配乐和约 99% 动画是人做的。对局进行中不会现场生成内容。</p>
+          </div>
+          <div>
+            <h3>付费模式</h3>
+            <ul>
+              <li>Steam 买断，抽样时 SteamDB 标价 $19</li>
+              <li>国区折算约 ¥66.5</li>
+              <li>没有首发折扣</li>
+              <li>作者写明：内容增加后价格会上调</li>
+              <li>可先玩免费 Demo</li>
+            </ul>
+          </div>
+        </div>
+        <div class="evidence">
+          X 新闻写它上线后冲到 Steam 畅销榜前列，同时在线一度超过 1.6 万。抽样时 Steam 英文评价 2,156 条，79% 好评，档位是 Mostly Positive。上线头两天有报道写过 Very Positive，评价变多后档位回落了。外界估算头两天卖出约 6 万份，这是第三方推算，不是官方销量。
+          <div class="links">
+            <a href="https://store.steampowered.com/app/5246700/Defilade/">Steam</a>
+            <a href="https://steamdb.info/app/5246700/">SteamDB 价格</a>
+            <a href="https://x.com/i/trending/2133285249652240811">X 新闻</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-pay="mix" data-cn="0" data-solo="0" data-once="1" data-sub="0">
+        <div class="card-top">
+          <div>
+            <h2>PaperPop</h2>
+            <p class="who">Aaron Blaise、Nick Burch · Creature Art Teacher · 12 月 17 日上线</p>
+            <div class="tags"><span class="tag">手绘动画</span><span class="tag">浏览器</span><span class="tag">无生成式 AI</span></div>
+          </div>
+          <div class="price">
+            <span class="badge mix">免费 + 买断</span>
+            <strong>Pro $25</strong>
+            <span>一次买断，创始价</span>
+          </div>
+        </div>
+        <div class="cols">
+          <div>
+            <h3>它是什么，在做什么</h3>
+            <p>在浏览器里做逐帧手绘动画，不用安装。有洋葱皮、时间轴、摄影表，也能用摄像头拍纸上的铅笔稿或定格动画。画稿留在本机。免费版就能画完并导出一条高清镜头，还带弹跳球、面粉袋两课。Blaise 说下一部短片 Blue 会整部在这里做。</p>
+          </div>
+          <div>
+            <h3>付费模式</h3>
+            <ul>
+              <li>免费版长期可用，不是试用</li>
+              <li>Pro 上线价 $25，一次买断</li>
+              <li>Pro 增加无限图层、4K 导出、音频、多平面镜头、自定义笔刷</li>
+              <li>Creature Art Teacher 会员直接含 Pro</li>
+            </ul>
+          </div>
+        </div>
+        <div class="evidence">
+          Aaron 上线当天直播帖约 428 赞。第二天他说第一天反馈让他高兴，世界各地已经有人在不同设备上做动画，这条约 369 赞。X 新闻写动画师夸它门槛低，也有人追问开发时用了 AI 辅助写代码。产品本身声明不含生成式绘画。
+          <div class="links">
+            <a href="https://creatureartteacher.com/paperpop-faq/">说明与价格</a>
+            <a href="https://creatureartteacher.com/product/paperpop-pro/">Pro 购买页</a>
+            <a href="https://x.com/i/trending/2133767649230192918">X 新闻</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-pay="free" data-cn="0" data-solo="1" data-once="0" data-sub="0">
+        <div class="card-top">
+          <div>
+            <h2>Skywire</h2>
+            <p class="who">Tony Dinh @tdinh_me · 一人作品 · 12 月 17 日放出</p>
+            <div class="tags"><span class="tag">远程控制</span><span class="tag">Mac + iPhone</span><span class="tag">本地直连</span></div>
+          </div>
+          <div class="price">
+            <span class="badge free">完全免费</span>
+            <strong>$0</strong>
+            <span>无账号、无广告</span>
+          </div>
+        </div>
+        <div class="cols">
+          <div>
+            <h3>它是什么，在做什么</h3>
+            <p>用 iPhone 远程看 Mac 屏幕、听声音、点按和打字。作者做它，是为了在手机上指挥跑在 Mac mini 上的 Skydive。同一 Wi-Fi 下直连，出门用 Tailscale。官网写局域网大约 60 帧、延迟约 10 毫秒，屏幕、声音和语音不经过他们的服务器。</p>
+            <p>Mac 端要 macOS 15 和 Apple 芯片；iPhone 端当时还在 TestFlight。Skydive 本身是 OpenAI 的能力，要另有对应的 ChatGPT 方案，Skywire 不提供这项能力。</p>
+          </div>
+          <div>
+            <h3>付费模式</h3>
+            <ul>
+              <li>Mac 应用和 iPhone 应用都免费</li>
+              <li>不用注册</li>
+              <li>若要用 Skydive，费用在 ChatGPT 那边</li>
+              <li>Tailscale 个人使用免费</li>
+            </ul>
+          </div>
+        </div>
+        <div class="evidence">
+          作者发布帖约 350 赞、5.9 万浏览。这是独立开发者自己发的新品，传播主要靠他本人的账号，不是全站评测榜。
+          <div class="links">
+            <a href="https://skywireremote.com/">官网</a>
+            <a href="https://x.com/tdinh_me/status/2133439029626732722">发布帖</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-pay="mix" data-cn="0" data-solo="1" data-once="1" data-sub="1">
+        <div class="card-top">
+          <div>
+            <h2>NaviBoss</h2>
+            <p class="who">John Noel @jmnoel95 · 海员自己做的 · 10 月上线，这周被 Marc Lou 点名</p>
+            <div class="tags"><span class="tag">航海规划</span><span class="tag">网页 + Windows</span><span class="tag">垂直工具</span></div>
+          </div>
+          <div class="price">
+            <span class="badge mix">免费规划 + 付费导出</span>
+            <strong>$12 / 月起</strong>
+            <span>年付 $97，终身价会涨</span>
+          </div>
+        </div>
+        <div class="cols">
+          <div>
+            <h3>它是什么，在做什么</h3>
+            <p>输入两个港口，按真实航线算出距离、预计到达时间、运河和海峡、海盗区和排放控制区，还能导出给电子海图用的航线文件。官网写明它是规划辅助，不能当导航设备。作者说用户评价整体很好，少数差评是嫌它不免费。</p>
+          </div>
+          <div>
+            <h3>付费模式</h3>
+            <ul>
+              <li>注册后先送 7 天全功能</li>
+              <li>之后规划仍免费，每月可免费导出 1 条航线</li>
+              <li>月付 $12，仅网页</li>
+              <li>半年 $57、年付 $97，含桌面端</li>
+              <li>终身买断：常规价 $497，早期价每 10 个买家涨 $10，以结算页为准</li>
+              <li>船队价 $249 / 船 / 年</li>
+            </ul>
+          </div>
+        </div>
+        <div class="evidence">
+          12 月 15 日 Marc Lou 发帖祝贺它成为 TrustMRR 当周增长最快的项目，约 351 赞、5.4 万浏览。TrustMRR 页面抽样时显示近 30 天收入约 $10,764、147 个有效订阅；作者回复说这只统计了 Dodo Payments，菲律宾本地支付还没算进去。他几乎不靠 X 获客，主要投 Meta 广告。
+          <div class="links">
+            <a href="https://naviboss.app/">官网与价格</a>
+            <a href="https://trustmrr.com/startup/naviboss">TrustMRR</a>
+            <a href="https://x.com/marclou/status/2132852379103920260">Marc Lou 的帖</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-pay="free" data-cn="1" data-solo="1" data-once="0" data-sub="0">
+        <div class="card-top">
+          <div>
+            <h2>Kaze</h2>
+            <p class="who">卡比卡比 @jakevin · 一人开源浏览器 · 12 月 14 日发了 0.46.0，19 日被推荐</p>
+            <div class="tags"><span class="tag">浏览器</span><span class="tag">内置 Agent</span><span class="tag">Mac / Windows</span></div>
+          </div>
+          <div class="price">
+            <span class="badge free">免费</span>
+            <strong>$0</strong>
+            <span>自带模型，不注册</span>
+          </div>
+        </div>
+        <div class="cols">
+          <div>
+            <h3>它是什么，在做什么</h3>
+            <p>一个能当日常浏览器的 Chromium 分支，侧边有 Agent。你继续看自己的标签，Agent 在另一组后台标签里查资料、填表、导出。付款、发送、删除之前会先问你。可以导入 Chrome 的登录和扩展，也能把标签借给 Claude Code、Codex、Cursor。</p>
+            <p>它会把在某个网站上摸出来的步骤存成 skill，下次直接用。GitHub 抽样时约 339 星。Windows 安装包当时还没签名，系统可能拦一次。</p>
+          </div>
+          <div>
+            <h3>付费模式</h3>
+            <ul>
+              <li>浏览器免费，不用账号</li>
+              <li>Agent 用你自己的模型：ChatGPT 登录、API Key，或兼容接口</li>
+              <li>模型费用不经过 Kaze</li>
+            </ul>
+          </div>
+        </div>
+        <div class="evidence">
+          12 月 19 日向阳乔木发帖推荐，约 51 赞，说自己前几天看过线下演示，觉得能直接复用登录状态去操作网页。作者这几天的时间线里，最高赞的是闲聊，不是这条推荐。口碑目前主要来自圈内转发，还不是大规模用户评测。
+          <div class="links">
+            <a href="https://kaze.build/">官网</a>
+            <a href="https://github.com/jackwener/Kaze">GitHub</a>
+            <a href="https://x.com/vista8/status/2134110434987024685">推荐帖</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-pay="free" data-cn="0" data-solo="1" data-once="0" data-sub="0">
+        <div class="card-top">
+          <div>
+            <h2>Freefall</h2>
+            <p class="who">Walid Boulanouar · 开源 · 仓库 12 月 15 日建立，17 日发 0.3.0</p>
+            <div class="tags"><span class="tag">电脑操作 Agent</span><span class="tag">Mac 为主</span><span class="tag">MIT</span></div>
+          </div>
+          <div class="price">
+            <span class="badge free">开源免费</span>
+            <strong>$0</strong>
+            <span>模型费用自理</span>
+          </div>
+        </div>
+        <div class="cols">
+          <div>
+            <h3>它是什么，在做什么</h3>
+            <p>对标 OpenAI Skydive 的开源电脑助手：你说话，它看屏幕，再去点、打字、滚动。可以换 OpenAI、Anthropic、Gemini、OpenRouter，或本机 Ollama。发送、删除、付款前会先确认，连按两次 Esc 停止。Windows 和 Linux 在预览。</p>
+            <p>GitHub 抽样时超过 3.1 万星，创建才几天。这个星数很夸张，我只把它当作热度信号，不当成长期口碑。Mac 安装包当时还没有 Apple 开发者签名。</p>
+          </div>
+          <div>
+            <h3>付费模式</h3>
+            <ul>
+              <li>软件 MIT 开源，免费</li>
+              <li>用云端模型就付 API 或已有订阅</li>
+              <li>用本地模型可以不花钱</li>
+              <li>对比项：Skydive 绑在 ChatGPT 的高价方案上</li>
+            </ul>
+          </div>
+        </div>
+        <div class="evidence">
+          12 月 15 日向阳乔木对比了 Freefall 和 Skydive，约 55 赞：前者更开放，后者更一体。X 新闻也写到 Skydive 上线后，开源替代很快冒出来。作者这个 X 账号抽样时是空的，讨论发生在别人的帖子和 GitHub。
+          <div class="links">
+            <a href="https://freefall.run/">官网</a>
+            <a href="https://github.com/walidboulanouar/freefall">GitHub</a>
+            <a href="https://x.com/vista8/status/2132860277536534624">对比帖</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-pay="mix" data-cn="0" data-solo="0" data-once="1" data-sub="1">
+        <div class="card-top">
+          <div>
+            <h2>Ellipsus</h2>
+            <p class="who">John McClelland、Rex Mizrach · 约 9 人团队 · 12 月 9 日放出桌面版</p>
+            <div class="tags"><span class="tag">写作</span><span class="tag">协作</span><span class="tag">明确不做生成式 AI</span></div>
+          </div>
+          <div class="price">
+            <span class="badge mix">免费写作 + Plus 买断制</span>
+            <strong>Plus $6 / 月</strong>
+            <span>付满即永久拥有</span>
+          </div>
+        </div>
+        <div class="cols">
+          <div>
+            <h3>它是什么，在做什么</h3>
+            <p>给小说和同人作者的协作写作工具，常被拿来替代 Google Docs。能开很长的稿、留草稿、看版本、多人同时改。桌面版覆盖 Mac、Windows、Linux，断网也能写已经同步过的文档。产品承诺不用用户文本训练模型，也不卖数据。</p>
+            <p>这周社区还在传它的写作统计：字数、停顿、修改次数。12 月 17 日又加了 13 套免费主题。</p>
+          </div>
+          <div>
+            <h3>付费模式</h3>
+            <ul>
+              <li>免费：不限文档、草稿、协作者，含离线</li>
+              <li>Plus 买断 $99</li>
+              <li>或 $6 / 月，付满 24 个月即拥有</li>
+              <li>或每年 $60，付两次即拥有</li>
+              <li>Plus 主要是自定义主题、写作洞察、公开版本历史</li>
+            </ul>
+          </div>
+        </div>
+        <div class="evidence">
+          X 新闻连续几天写同人作者欢迎桌面版，有人从 Google Docs 换过来，因为不想把稿子交给大平台的 AI。也有人要按文件夹整理公开作品。这是小团队产品，拿过约 100 万美元融资，严格说不是一人公司，但体量和决策仍是独立工作室。
+          <div class="links">
+            <a href="https://ellipsus.com/">官网</a>
+            <a href="https://help.ellipsus.com/support/solutions/articles/205000067282-subscribe-to-own-and-billing-faq">Plus 价格</a>
+            <a href="https://x.com/i/trending/2130837768641077467">桌面版新闻</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-pay="free" data-cn="0" data-solo="0" data-once="0" data-sub="0">
+        <div class="card-top">
+          <div>
+            <h2>Simbox</h2>
+            <p class="who">开发者 ansh · 开源 · X 新闻 12 月 12 日收录</p>
+            <div class="tags"><span class="tag">开发工具</span><span class="tag">Linux</span><span class="tag">iOS 模拟器</span></div>
+          </div>
+          <div class="price">
+            <span class="badge free">开源免费</span>
+            <strong>$0</strong>
+            <span>无单独售价</span>
+          </div>
+        </div>
+        <div class="cols">
+          <div>
+            <h3>它是什么，在做什么</h3>
+            <p>在 x86-64 的 Linux 上直接跑未经修改的 ARM64 苹果模拟器，覆盖 iOS、iPadOS、watchOS、tvOS、visionOS。目标是没有 Mac 也能做 SwiftUI、React Native、Flutter 的界面调试。新闻里有人贴出 Linux 桌面上跑着 iPhone 模拟器的截图，开发者和机器人方向的人都在转。</p>
+          </div>
+          <div>
+            <h3>付费模式</h3>
+            <ul>
+              <li>开源项目，讨论里没有收费档</li>
+              <li>成本是你自己的 Linux 机器</li>
+              <li>它解决的是苹果模拟器绑在 Mac 上这件事</li>
+            </ul>
+          </div>
+        </div>
+        <div class="evidence">
+          依据是 X 新闻《Simbox Runs iOS Simulators on Linux at Near-Native Speeds》，更新于 12 月 12 日。帖子正文的点赞数这次没能逐条打开，所以这里不写具体赞数。
+          <div class="links">
+            <a href="https://x.com/i/trending/2131466566667493439">X 新闻</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <section class="block">
+      <h2>付费模式对照</h2>
+      <p class="small">先看软件本身收不收钱。标了“模型另付”的，软件免费，账单在 ChatGPT、Claude 或 API 那边。</p>
+      <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>产品</th><th>软件本身</th><th>真正要付钱的部分</th><th>适合谁</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Elyx</td><td>编辑器免费</td><td>协作向 Pro €20/月；AI 另付</td><td>要把设计和代码放一起的人</td></tr>
+          <tr><td>Sip</td><td>免费开源</td><td>可选的模型费用</td><td>同时读 RSS、视频和电子书的人</td></tr>
+          <tr><td>Defilade</td><td>$19 买断</td><td>以后内容增加可能涨价</td><td>想玩现代战争 RTS 的人</td></tr>
+          <tr><td>PaperPop</td><td>免费可做完一条镜头</td><td>Pro $25 买断</td><td>学手绘动画、不想先买专业软件</td></tr>
+          <tr><td>Skywire</td><td>免费</td><td>若用 Skydive，费用在 ChatGPT</td><td>想用手机接管一台 Mac</td></tr>
+          <tr><td>NaviBoss</td><td>规划免费</td><td>导出和多设备，$12/月起</td><td>船员、航次规划</td></tr>
+          <tr><td>Kaze</td><td>免费</td><td>自带模型</td><td>想让 Agent 用自己已登录的网页</td></tr>
+          <tr><td>Freefall</td><td>免费开源</td><td>自带模型，本地模型可零成本</td><td>不想为了语音操控电脑去订高价套餐</td></tr>
+          <tr><td>Ellipsus</td><td>写作免费</td><td>Plus 可订阅，付满即买断</td><td>长篇协作写作</td></tr>
+          <tr><td>Simbox</td><td>免费开源</td><td>无</td><td>只有 Linux、却要看 iOS 模拟器</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>这 10 个里能看出的共性</h2>
+      <p>独立产品这周的好评，很少来自“又一个通用聊天框”。更常见的是把一件具体的事做短：港口到港口的航线、逐帧动画、长篇稿、已登录网页上的操作、没有 Mac 时的模拟器。</p>
+      <p>收费也分成两路。面向个人创作者的工具，倾向软件免费或一次买断，把持续成本留给用户已经在付的模型订阅。面向明确职业场景的工具，比如航次规划，则用免费试用加导出限额，再收到月费、年费或终身买断。</p>
+      <p>还有一条要分开看：X 上的热闹不等于好评。Defilade 卖得好，但评价档位从 Very Positive 回到了 Mostly Positive，争议点是开发过程用了 AI。Freefall 的星数涨得太快，更适合当成热度，不适合直接当成质量结论。</p>
+    </section>
+
+    <section class="block">
+      <h2>看过但没放进主名单</h2>
+      <ul>
+        <li><strong>Darkline</strong>：Anomaly 12 月 18 日开源的免费 PDF 编辑器。官方帖约 3,125 赞、15 万浏览，用户在夸能离开 Adobe。它背后是 OpenCode 那家公司，不是独立开发者，所以没进主名单。软件免费，MIT / Apache-2.0。</li>
+        <li><strong>OpenCode 2.6</strong>：同一家公司把桌面端改成 Rust，讨论热，同样是公司产品。应用免费开源，托管模型另有 Go $10/月、Go Plus $40/月。</li>
+        <li><strong>TwoStrangers</strong>：Advay 做的匿名文字聊天，新闻写 10 天到约 2500 万用户。热度很高，但隐私争议也大，不能算好评居多。</li>
+        <li><strong>《我带过的最差一届》</strong>：国产独立派对游戏，Steam 约 28 元。12 月 15 日仍有中文账号在转“12 天卖出 100 万份”，但正式发售在 11 月，超出这 10 天。</li>
+        <li><strong>Raycast Agents、Lovable、Claude 新功能</strong>：这周讨论很多，都是成规模公司的产品。</li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2>来源怎么读</h2>
+      <p class="small">帖子链接指向 x.com。新闻页是 X 根据帖子生成的摘要，页面自己也写了可能有误，所以产品事实以官网、Steam 和 GitHub 为准。价格会变，尤其是 NaviBoss 终身价和 Defilade 的抢先体验价。</p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    整理时间：2026 年 12 月 19 日，北京时间。只收录能对上公开来源的信息。
+  </footer>
+
+  <script>
+    const buttons = [...document.querySelectorAll("button.filter")];
+    const cards = [...document.querySelectorAll("article.card")];
+    const count = document.getElementById("count");
+    function apply(filter) {
+      let shown = 0;
+      cards.forEach((card) => {
+        const pay = card.dataset.pay;
+        const ok =
+          filter === "all" ||
+          (filter === "free" && pay === "free") ||
+          (filter === "once" && card.dataset.once === "1") ||
+          (filter === "sub" && card.dataset.sub === "1") ||
+          (filter === "cn" && card.dataset.cn === "1") ||
+          (filter === "solo" && card.dataset.solo === "1");
+        card.classList.toggle("hidden", !ok);
+        if (ok) shown += 1;
+      });
+      count.textContent = "显示 " + shown + " / " + cards.length;
+      buttons.forEach((btn) => btn.setAttribute("aria-pressed", btn.dataset.filter === filter ? "true" : "false"));
+    }
+    buttons.forEach((btn) => btn.addEventListener("click", () => apply(btn.dataset.filter)));
+  </script>
+</body>
+</html>
